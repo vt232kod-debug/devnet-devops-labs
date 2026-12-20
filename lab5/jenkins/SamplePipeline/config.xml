@@ -1,0 +1,26 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition plugin="workflow-job@1624.ve973eb_34e031">
+  <description></description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps@4408.vea_33348fc2a_f">
+    <script>node {
+    stage(&apos;Preparation&apos;) {
+        catchError(buildResult: &apos;SUCCESS&apos;) {
+            sh &apos;docker stop samplerunning&apos;
+            sh &apos;docker rm samplerunning&apos;
+        }
+    }
+    stage(&apos;Build&apos;) {
+        build &apos;BuildAppJob&apos;
+    }
+    stage(&apos;Results&apos;) {
+        build &apos;TestAppJob&apos;
+    }
+}
+</script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>
